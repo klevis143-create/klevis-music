@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLEVIS | Polistrumentista, Producer & Turnista Live</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
+</head>
+<body>
+
+    <div class="bg-slideshow">
+        <div class="bg-slide active" style="background-image: url('/static/sfondi/1.webp');"></div>
+        <div class="bg-slide" style="background-image: url('/static/sfondi/2.webp');"></div>
+        <div class="bg-slide" style="background-image: url('/static/sfondi/3.webp');"></div>
+        <div class="bg-slide" style="background-image: url('/static/sfondi/4.webp');"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <header>
+        <div class="logo">KLEVIS</div>
+        <nav>
+            <a href="#chi-sono">Chi sono</a>
+            <a href="#musica">Produzioni</a>
+            <a href="#servizi">Servizi</a>
+            <a href="#contatti">Contatti</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">DISPONIBILE PER PRODUZIONI E LIVE</span>
+            <h1>Polistrumentista, Vocalist & Producer</h1>
+            <p>Chitarra, Basso, Batteria, Voce (Growl / Scream) • Composizione, Mix & Mastering • Turnista Live</p>
+            <div class="hero-buttons">
+                <a href="#musica" class="btn">Ascolta i brani</a>
+                <a href="#contatti" class="btn btn-outline">Contattami ora</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="chi-sono" class="container">
+        <h2>Chi Sono</h2>
+        <div class="bio-grid">
+            <div class="bio-text">
+                <p>Sono un musicista polistrumentista, cantante e produttore audio. Suono <strong>chitarra, basso e batteria</strong>, e sono specializzato in tecniche vocali estreme come <strong>growl e scream</strong>.</p>
+                <p>Seguo ogni fase della creazione musicale: dalla composizione e registrazione degli strumenti nel mio studio fino al <strong>mix e mastering</strong> finale. Inoltre, sono disponibile come <strong>turnista dal vivo</strong> per band, artisti solisti e tour.</p>
+                <div class="skills-tags">
+                    <span>Chitarra</span>
+                    <span>Basso</span>
+                    <span>Batteria</span>
+                    <span>Growl & Scream</span>
+                    <span>Mix & Master</span>
+                    <span>Turnista Live</span>
+                </div>
+            </div>
+            <div class="bio-photo">
+                <img src="{{ url_for('static', filename='profilo.jpg') }}" alt="Foto Artista" onerror="this.style.display='none'">
+            </div>
+        </div>
+    </section>
+
+    <section id="musica" class="container">
+        <h2>Produzioni & Demo</h2>
+        <div class="grid">
+            {% for brano in brani %}
+            <div class="card">
+                <h3>{{ brano.titolo }}</h3>
+                <p class="ruolo">{{ brano.ruolo }}</p>
+                <p class="genere">{{ brano.genere }}</p>
+                <audio controls>
+                    <source src="{{ url_for('static', filename='audio/' + brano.file) }}" type="audio/mpeg">
+                    Il tuo browser non supporta l'elemento audio.
+                </audio>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section id="servizi" class="container">
+        <h2>Cosa Posso Fare Per Te</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Produzione, Mix & Master</h3>
+                <p>Composizione da zero, arrangiamento, editing, mixaggio potente e mastering pronto per tutte le piattaforme digitali.</p>
+            </div>
+            <div class="card">
+                <h3>Session Musician in Studio</h3>
+                <p>Registrazione professionale a distanza di tracce di chitarra, basso, batteria o linee vocali in growl e scream.</p>
+            </div>
+            <div class="card">
+                <h3>Turnista Live</h3>
+                <p>Disponibile per date dal vivo, sostituzioni e tour con band e artisti su chitarra, basso, batteria o voce.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contatti" class="container">
+        <h2>Lavoriamo Insieme</h2>
+        <p class="contact-intro">Cerchi un turnista per un live, una traccia registrata o vuoi produrre il tuo prossimo singolo? Scrivimi qui sotto.</p>
+        
+        <form action="mailto:tuaemail@esempio.com" method="post" enctype="text/plain" class="contact-form">
+            <input type="text" name="Nome" placeholder="Il tuo nome o nome della band" required>
+            <input type="email" name="Email" placeholder="La tua email" required>
+            <select name="Servizio">
+                <option value="Turnista Live">Richiesta Turnista Live</option>
+                <option value="Produzione / Mix & Master">Produzione / Mix & Master</option>
+                <option value="Registrazione Strumenti / Voce">Registrazione Strumenti / Voce</option>
+                <option value="Altro">Altra collaborazione</option>
+            </select>
+            <textarea name="Messaggio" rows="4" placeholder="Raccontami il tuo progetto, le date o la tua idea..." required></textarea>
+            <button type="submit" class="btn">Invia Richiesta</button>
+        </form>
+
+        <div class="social-links">
+            <a href="#" target="_blank">Instagram</a>
+            <a href="#" target="_blank">YouTube</a>
+            <a href="#" target="_blank">Spotify</a>
+            <a href="mailto:tuaemail@esempio.com">Email Diretta</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 KLEVIS. Tutti i diritti riservati.</p>
+    </footer>
+
+    <script>
+        const slides = document.querySelectorAll('.bg-slide');
+        let currentSlide = 0;
+
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 6000);
+    </script>
+
+</body>
+</html>
