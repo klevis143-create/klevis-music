@@ -62,17 +62,25 @@
     <section id="musica" class="container">
         <h2>Produzioni & Demo</h2>
         <div class="grid">
-            {% for brano in brani %}
             <div class="card">
-                <h3>{{ brano.titolo }}</h3>
-                <p class="ruolo">{{ brano.ruolo }}</p>
-                <p class="genere">{{ brano.genere }}</p>
-                <audio controls>
-                    <source src="{{ url_for('static', filename='audio/' + brano.file) }}" type="audio/mpeg">
+                <h3>Dictatorship</h3>
+                <p class="ruolo">Brano Originale • Produzione, Strumenti & Mix</p>
+                <p class="genere">Metal / Produzione Completa</p>
+                <audio controls preload="metadata">
+                    <source src="{{ url_for('static', filename='dictatorship jokerOG.mp3') }}" type="audio/mpeg">
                     Il tuo browser non supporta l'elemento audio.
                 </audio>
             </div>
-            {% endfor %}
+
+            <div class="card">
+                <h3>Waking The Demon (Vocal Cover)</h3>
+                <p class="ruolo">Originale: Bullet For My Valentine • Dimostrazione tecnica di Screaming & Mix</p>
+                <p class="genere">Metalcore / Vocal Cover</p>
+                <audio controls preload="metadata">
+                    <source src="{{ url_for('static', filename='waking the demon cover.mp3') }}" type="audio/mpeg">
+                    Il tuo browser non supporta l'elemento audio.
+                </audio>
+            </div>
         </div>
     </section>
 
